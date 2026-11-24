@@ -79,10 +79,10 @@ class ActivityLogger
 
         // Otomatis tambahkan data IP & perangkat jika ada request aktif
         if (request()) {
-            if (!isset($properties['ip_address'])) {
+            if (! isset($properties['ip_address'])) {
                 $properties['ip_address'] = request()->ip() ?? '127.0.0.1';
             }
-            if (!isset($properties['device'])) {
+            if (! isset($properties['device'])) {
                 $properties['device'] = self::parseUserAgent(request()->userAgent());
             }
         }
@@ -165,7 +165,7 @@ class ActivityLogger
      */
     public static function parseUserAgent(?string $userAgent): string
     {
-        if (!$userAgent) {
+        if (! $userAgent) {
             return 'Perangkat tidak dikenal';
         }
 
@@ -191,11 +191,11 @@ class ActivityLogger
         $browser = 'Browser';
         if (preg_match('/edg/i', $userAgent)) {
             $browser = 'Edge';
-        } elseif (preg_match('/chrome|crios/i', $userAgent) && !preg_match('/opr|opera/i', $userAgent)) {
+        } elseif (preg_match('/chrome|crios/i', $userAgent) && ! preg_match('/opr|opera/i', $userAgent)) {
             $browser = 'Chrome';
         } elseif (preg_match('/firefox|fxios/i', $userAgent)) {
             $browser = 'Firefox';
-        } elseif (preg_match('/safari/i', $userAgent) && !preg_match('/chrome|crios/i', $userAgent)) {
+        } elseif (preg_match('/safari/i', $userAgent) && ! preg_match('/chrome|crios/i', $userAgent)) {
             $browser = 'Safari';
         } elseif (preg_match('/opr|opera/i', $userAgent)) {
             $browser = 'Opera';

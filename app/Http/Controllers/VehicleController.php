@@ -8,6 +8,7 @@ use App\Models\VehicleModel;
 use App\Services\ActivityLogger;
 use App\Services\FuelCalculator;
 use App\Services\MaintenanceRecorder;
+use Database\Seeders\VehicleModelSeeder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -70,7 +71,7 @@ class VehicleController extends Controller
         }
 
         if (VehicleModel::count() === 0) {
-            (new \Database\Seeders\VehicleModelSeeder)->run();
+            (new VehicleModelSeeder)->run();
         }
 
         $modelsGrouped = VehicleModel::orderBy('brand')

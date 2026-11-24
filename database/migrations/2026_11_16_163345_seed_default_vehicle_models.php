@@ -1,8 +1,8 @@
 <?php
 
+use App\Models\VehicleModel;
 use Database\Seeders\VehicleModelSeeder;
 use Illuminate\Database\Migrations\Migration;
-use App\Models\VehicleModel;
 
 return new class extends Migration
 {

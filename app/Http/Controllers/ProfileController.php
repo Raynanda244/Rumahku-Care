@@ -47,7 +47,7 @@ class ProfileController extends Controller
         ]);
 
         $oldData = [
-            'name'  => $user->name,
+            'name' => $user->name,
             'email' => $user->email,
         ];
 
@@ -63,11 +63,11 @@ class ProfileController extends Controller
             'Informasi profil akun diperbarui.',
             $oldData,
             [
-                'name'  => $validated['name'],
+                'name' => $validated['name'],
                 'email' => $validated['email'],
             ],
             [
-                'name'  => 'Nama Pengguna',
+                'name' => 'Nama Pengguna',
                 'email' => 'Alamat Email',
             ]
         );

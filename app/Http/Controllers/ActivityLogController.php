@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\ActivityLog;
 use App\Models\HomeAsset;
+use App\Models\User;
 use App\Models\Vehicle;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -38,7 +39,7 @@ class ActivityLogController extends Controller
             $modelClass = match ($type) {
                 'vehicle' => Vehicle::class,
                 'home_asset' => HomeAsset::class,
-                'user' => \App\Models\User::class,
+                'user' => User::class,
                 default => null,
             };
             if ($modelClass && $id) {
