@@ -61,10 +61,12 @@
       </div>
     </div>
 
-    <!-- Stage Visual Showcase -->
-    <div class="my-3 d-flex justify-content-center align-items-center vehicle-visual-container">
-      <x-vehicle-visual :vehicle="$selectedVehicle" />
-    </div>
+    <!-- Stage Visual Showcase (Hanya jika aset 3D / foto studio tersedia) -->
+    @if ($selectedVehicle->vehicleModel?->asset_glb || $selectedVehicle->vehicleModel?->asset_image)
+      <div class="my-3 d-flex justify-content-center align-items-center vehicle-visual-container">
+        <x-vehicle-visual :vehicle="$selectedVehicle" />
+      </div>
+    @endif
 
     <!-- 3 Info Kunci: Plat, Odometer, Status -->
     <div class="row g-3 text-start pt-3 border-top border-slate-200 mt-2">
